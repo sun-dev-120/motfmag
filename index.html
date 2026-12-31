@@ -13,20 +13,24 @@
 <link rel="stylesheet" href="styles.css">
 </head>
 <body class="state-cover">
-  <!-- 하얀 스튜디오 책상 (v1 배경 그대로 유지) -->
+  <!-- 하얀 스튜디오 책상 -->
   <div class="desk" aria-hidden="true">
     <div class="desk-light"></div>
     <div class="desk-grain"></div>
     <div class="desk-vignette"></div>
   </div>
 
-  <!-- 상단 미니멀 브랜드 -->
+  <!-- 상단 크롬: 왼쪽 MOTF 로고 + MAGAZINE / 오른쪽 현재 보기 · 목차 · @motfmag -->
   <header class="corner corner-tl">
     <img class="corner-logo" src="assets/motf-logo-ink.png" alt="MOTF" draggable="false">
     <span class="corner-txt">MAGAZINE</span>
   </header>
-  <div class="corner corner-tr" aria-hidden="true">
-    <span>ISSUE 01 · ARCHIVE</span><i></i><span>@motfmag</span>
+  <div class="corner corner-tr">
+    <span class="corner-view" id="cornerView">ISSUE 01 · ARCHIVE</span>
+    <i class="corner-sep" aria-hidden="true"></i>
+    <button class="corner-link" id="topToc" type="button">목차</button>
+    <i class="corner-sep" aria-hidden="true"></i>
+    <a class="corner-acc" href="https://www.instagram.com/motfmag/" target="_blank" rel="noopener">@motfmag ↗</a>
   </div>
 
   <!-- 데스크톱: 3D 펼침 책 / 모바일: 한 장씩 -->
@@ -40,7 +44,7 @@
         <i class="fs-tight"></i>
       </div>
       <div class="book closed" id="book">
-        <!-- 펼침 스프레드 -->
+        <!-- 펼침 스프레드 (왼쪽 페이지 + 오른쪽 페이지 = 완전 독립) -->
         <div class="spread-layer" id="spreadLayer"></div>
         <!-- 닫힌 3D 표지 -->
         <div class="cover-layer" id="coverLayer"><div class="cover-tilt" id="coverTilt"></div></div>
@@ -66,10 +70,8 @@
     <button class="bar-btn" id="btnPrev" type="button" aria-label="이전 페이지">← 이전</button>
     <div class="bar-status" aria-live="polite"><b id="curPage">01</b><span id="totalPages">/ 53</span></div>
     <button class="bar-btn" id="btnNext" type="button" aria-label="다음 페이지">다음 →</button>
-    <button class="bar-btn bar-close" id="btnClose" type="button">표지로 닫기</button>
+    <button class="bar-btn bar-close" id="btnClose" type="button">표지로</button>
   </nav>
-
-  <div class="hint" id="hint" aria-hidden="true">CLICK TO OPEN</div>
 
   <noscript><div class="noscript">MOTF MAGAZINE을 보려면 JavaScript를 켜 주세요.</div></noscript>
   <script src="data/data.js"></script>

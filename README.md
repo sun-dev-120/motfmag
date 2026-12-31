@@ -1,61 +1,93 @@
-# MOTF MAGAZINE — ISSUE 01 · ARCHIVE  (v2 — 3D BOOK / EDITORIAL)
+# MOTF MAGAZINE — ISSUE 01 · ARCHIVE  (v3 — 가독성 · 레이아웃 전면 수정)
 
 안무팀 **MOTF**의 공식 인스타그램 **[@motfmag](https://www.instagram.com/motfmag/)** 공개 게시물 **24편**을
 하얀 스튜디오 책상 위에 놓인 **3D 종이 매거진**으로 담은 **인터랙티브 온라인 잡지**입니다.
 100% 정적 파일(HTML · CSS · JS)이라 **GitHub Pages**에 그대로 올리면 바로 동작합니다.
 
-- **v2 핵심**: 닫힌 **3D 표지**를 클릭하면 실제 종이 책처럼 **곡률 · 종이 두께(페이지 스택) · 책등 그림자 · 접촉 그림자**가 살아 있는
-  양면 펼침으로 열리고, 페이지 넘김도 3D `leaf` 회전으로 이어집니다.
-- **배경 유지**: v1의 밝은 하얀 스튜디오 책상(`#f5f4f0`~`#eceae4` + 창가 자연광 그라데이션 + 그레인 + 비네트) 그대로.
-- **배경/무대**: 표지(닫힘) → 클릭 → 속표지·`Table of CONTENTS` → 게시물 24편 스프레드 → 판권·뒷표지 → `표지로 닫기`.
-- **모바일(≤ 820px)**: 한 장씩 넘기는 페이지 뷰, 좌우 스와이프, 가로 스크롤 0, 큼직한 본문(14.6px/1.76).
-- 외부 CDN·외부 이미지 의존 없음. 게시물 이미지 · 디테일 크롭 · 로고 · 폰트(Noto Serif/Sans/Mono CJK KR 서브셋) 모두 로컬 포함.
+- 배포 주소: **https://sun-dev-120.github.io/motfmag/** (저장소 `sun-dev-120/motfmag`)
+- 외부 CDN·외부 이미지 의존 없음. 게시물 이미지 · 로고 · 폰트(Noto Serif/Sans/Mono CJK KR 서브셋) 모두 로컬 포함.
 - `file://` 로 `index.html` 을 직접 열어도 동작 (`data/data.js` 병행 로드 + 폰트 data URI 내장).
 
 ---
 
-## 1. 수록 데이터 (@motfmag 실제 공개 게시물 24편 — v1 데이터 100% 보존)
+## v3에서 바뀐 것 (v2 피드백 반영)
+
+v2의 "별로였던" 지점을 원칙으로 삼아 레이아웃·타이포를 전면 다시 짰습니다.
+
+| v2 문제 | v3 수정 |
+|---|---|
+| 메인 사진·제목이 **책 접힘선(gutter)을 가로질러** 척추 그림자에 두 동강 | 스프레드를 **왼쪽 페이지(580px) · 오른쪽 페이지(580px) 완전 독립**으로 렌더. 어떤 사진·제목·본문·선도 중앙선을 넘지 않음. 양쪽 안쪽 여백 **52px** 확보. 접힘선에는 1px 헤어라인만. |
+| 한 게시물 사진을 다른 크롭으로 **한 스프레드에 2~3번 중복** (`assets/details/` 크롭) | **스프레드당 대표 사진 정확히 1장**. 크롭 파일(`assets/details/`) 사용 중단 — 원본 비율 그대로(`max-width/height:100%`, `object-fit` 크롭 없음)이라 머리·인물·이미지 속 문구가 잘리지 않음. |
+| 작고 얇은 글씨, 좁은 2단, 어색한 `M OTF` 드롭캡, 흩어진 연한 숫자 워터마크 | **드롭캡·워터마크 제거.** 텍스트 페이지는 **여유로운 단일 읽기 컬럼** — ① 메타 라인 ② 큰 세리프 제목 ③ 리드 ④ 아티스트·크레딧·오디오 요약 바 ⑤ 본문 캡션 ⑥ 해시태그 칩 + `인스타그램 원문 보기 ↗` 버튼. |
+| 본문 글씨가 화면에서 12px 안팎 | 본문 기본 **16.6px(디자인 기준)**, 짧은 글은 자동으로 **17.6px / 행간 1.84**, 긴 글은 15.9 → 15.3px 로 자동 밀도 조절(최소 14.8px 이상 유지). 1440×900 화면 실측 **최소 14.8px ~ 최대 17.1px, 행간 1.72~1.84**. 넘치면 `.tbody` 내부 스크롤로 절대 잘리지 않게. |
+| 가운데 척추 그림자가 너무 짙고 어두움 | 접힘 음영을 **각 페이지 안쪽 끝 42px, 최대 10%** 로 아주 연하게. 페이지는 평평·직선(곡률 clip-path 제거) — 활짝 편 아트북처럼 밝고 선명. |
+| 상·하단 UI·버튼 대비·정돈감 아쉬움 | 상단: `MOTF 로고 + MAGAZINE` / `현재 보기 · 목차 · @motfmag ↗`. 하단 바: `목차 · ← 이전 · 현재 쪽 / 전체 쪽 · 다음 → · 표지로` (13px 굵게, 44px 이상 터치 영역). 좌우 화살표 버튼은 읽는 동안 항상 보이게. |
+| 목차 2단이 빽빽 | **24편 단일 컬럼 목차** — 번호·제목(13.4px, 한 줄)·SLIDE/REEL·쪽번호 4열 정렬, 행 높이 균등 배분. |
+| 닫힌 표지에 세로 미니 텍스트·바코드·과한 장식 | **아이보리 표지 + MOTF 로고 + ISSUE 정보 + 원본 비율 커버 화보(크롭 없음) + `COVER STORY — NO.01` / `CLICK TO OPEN →`** 만 남긴 미니멀 표지. 3D 기울기·종이 두께·책상 그림자는 유지. |
+| REEL 7편 | 다크 차콜 **양면 독립 페이지** (사진 페이지 = 9:16 클립, 텍스트 페이지 = 아이보리 글씨). 9:16 원본 비율 그대로, 접힘선 침범 없음. |
+
+### 스프레드 규칙 (24편)
+
+- **한 페이지 = 사진 전용 / 반대 페이지 = 텍스트 전용**, 홀수 NO.는 사진이 왼쪽, 짝수 NO.는 사진이 오른쪽 (리듬감 있는 교차).
+- 사진 페이지: 원본 비율(4:5 슬라이드 · 9:16 릴) 그대로 중앙 배치 + 아래 캡션(`NO.xx — 아티스트` / 날짜) + 쪽번호.
+- 텍스트 페이지:
+  1. 메타 라인 `NO.05 · CHOREOGRAPHY REVIEW · SLIDE · 2026.11.19`
+  2. 제목 (세리프 700, 가장 긴 줄 기준 27~42px 자동)
+  3. 리드 (캡션 도입 문장)
+  4. 요약 바 — `ARTIST` / `CREDIT` / `AUDIO`(REEL만)
+  5. 본문 캡션 — 단일 컬럼, 원문 캡션 발췌(리드와 겹치는 문장은 정리, 크레딧 중복은 요약 바로 대체). NO.01·14·18·24의 인덱스(디스코그래피·연혁·무대 목록)는 본문 아래 목록으로.
+  6. 해시태그 칩 + **`인스타그램 원문 보기 ↗`** (실제 @motfmag 게시물 URL)
+- 본문 표시 텍스트에서는 이모지만 걷어냈습니다(단어·문장·@핸들은 원문 그대로) — 활자 중심의 깔끔한 지면과 기기별 이모지 폰트 차이 제거.
+
+### 3D 책 형태 (v2 유지 + 정리)
+
+- **닫힌 3D 표지**: `perspective(1900px) rotateY(-11deg) rotateX(3.4deg)` 원근 + 책등 홈 + 종이 시트 스택 + 커버 셰런(호버 시 살짝 들림). 표지 클릭(또는 `→`, 하단 `다음 →`)으로 열기.
+- **열림**: leaf(앞면=표지, 뒷면=스프레드 1 왼쪽 면)가 책등을 축으로 `rotateY(0 → -180°)` 0.8초 회전.
+- **페이지 넘김**: 앞으로 넘기면 leaf 앞면=현재 오른쪽 면 · 뒷면=다음 왼쪽 면이 회전(배경은 좌/우 하이브리드), 뒤로 넘길 때는 역방향.
+- **종이 두께(페이지 스택)**: 좌·우 바깥 14장, 아래쪽 14장 시트. **책상 그림자**: 앰비언트 + 좌·우 컨택트 + 타이트.
+- **조작**: 표지 클릭 · 페이지 좌/우 클릭(본문 `.tbody` 클릭은 넘김 없음 — 읽기·스크롤용) · `←` `→` / `Space` / `PageUp` `PageDown` / `Esc`·`Home` · 하단 바 버튼 · 좌우 엣지 화살표 · 목차 항목 클릭 점프 · 상단 `목차`.
+- **모바일(≤ 820px)**: 한 장씩 넘기는 27페이지 뷰(표지·목차·게시물 24·판권), 좌우 스와이프, 버튼, 표지 탭→목차, 목차 항목 탭 점프. 본문 15.6px / 행간 1.78, 가로 스크롤 0.
+
+---
+
+## 1. 수록 데이터 (@motfmag 실제 공개 게시물 24편 — 원본 데이터 변경 없음)
 
 - 수집일: 2026-12-30 · 출처: `https://www.instagram.com/motfmag/` (로그인 없이 열람 가능한 공개 범위)
-- 범위: 프로필 그리드에 공개된 **24편 전부** (2025.12.28 – 2026.11.24). 그리드 최하단에서 `게시물 더 보기`가 사라지고
-  Instagram 로그인 벽이 떠 **거기까지가 비로그인 공개 한계**입니다. 로그인/우회는 하지 않았습니다.
-- 수집 항목: 게시물 고유 URL · 게시 유형(SLIDE 17 / REEL 7) · 게시일 · 대표 이미지(로컬 저장) · 캡션 원문 · 오디오(REEL).
-- 이미지: 각 게시물 대표 이미지 `assets/posts/01.jpg … 24.jpg` (원본 그대로 보존).
-  - `1080×1350` 15편, `1440×1800` 1편(NO.06), REEL 7편은 비로그인 공개 클립 커버 `360×640`,
-    NO.18은 공개 커버 `512×640`.
-  - **신규 `assets/details/*.jpg`**: 같은 원본에서 잘라낸 **디테일 크롭**(NO.02·05·15·19·23 × 2컷 = 456×340, NO.24 `24_main`).
-    한 장뿐인 게시물 사진을 콜라주 레이아웃에서 주 컷 + 디테일 컷으로 다르게 프레이밍하기 위한 파생 파일이며, 원본은 손대지 않았습니다.
-- 제목/데크: 각 게시물 **캡션의 실제 문구**(또는 커버 이미지에 인쇄된 문구)에서 편집. 날짜·수치·아티스트명은 실제 값.
-- 브랜드 리뉴얼 관련 미공개 정보(`2027.01.01`, `M[ ] OF THE FUTURE` 등)는 일절 넣지 않았습니다.
+- 범위: 프로필 그리드에 공개된 **24편 전부** (2025.12.28 – 2026.11.24).
+- `data/posts.json` · `data/data.js` · `assets/posts/01..24.jpg` 는 **v1/v2와 동일한 원본 그대로** (수정·삭제 없음).
+- 이미지: `1080×1350` 15편, `1440×1800` 1편(NO.06), `512×640` 1편(NO.18), REEL 7편은 공개 클립 커버 `360×640`.
+  - v2의 파생 크롭 `assets/details/*.jpg` 는 **v3에서 사용하지 않으며 배포 ZIP에도 넣지 않습니다**.
+- 제목/리드/아티스트/크레딧: 각 게시물 캡션의 실제 문구에서 편집. 날짜·수치·아티스트명은 실제 값.
+- 브랜드 리뉴얼 관련 미공개 정보(`2027.01.01`, `M[ ] OF THE FUTURE` 등)는 일절 넣지 않았습니다 (검증 스크립트로 미검출 확인).
 
-### 목록 (v2 레이아웃 배정)
+### 수록 목록
 
-| NO. | 게시일 | 유형 | v2 템플릿 | 헤드라인 | 아티스트 |
+| NO. | 게시일 | 유형 | v3 배치 (사진 쪽) | 제목 | 아티스트 |
 |---|---|---|---|---|---|
-| 01 | 2026-09-04 | SLIDE | ② Editorial Serif (+ Movement Direction 인덱스) | 안무가 없어도, 퍼포먼스는 존재합니다 (COVER STORY) | DEAN · Jiselle · 문수진 · SURAN · TABBER · MISO · CAELAN MORIARTY · INTERSCTION |
-| 02 | 2026-08-21 | SLIDE | ① Swiss Collage | WayV ‘Vision Wings’ | WayV |
-| 03 | 2026-08-13 | REEL | ⑤ REEL Dark Spread | Stray Kids ‘SLASH’ | Stray Kids |
-| 04 | 2026-11-24 | SLIDE | ③ Full-Bleed (사진 좌) | KickFlip ‘Kick Off The Wall’ | KickFlip |
-| 05 | 2026-11-19 | SLIDE | ① Swiss Collage | ALL(H)OURS ‘DANG DANG’ | ALL(H)OURS |
-| 06 | 2026-10-30 | SLIDE | ③ Full-Bleed (사진 우) | Stray Kids ‘THIS & THAT’ | Stray Kids |
-| 07 | 2026-10-15 | REEL | ⑤ REEL Dark Spread (프레임 우) | STEEZY — Dancer Breakdown | STEEZY Studio |
-| 08 | 2026-10-01 | SLIDE | ④ Typography Poster | ONE PACT ‘U so Hot’ | ONE PACT |
-| 09 | 2026-08-11 | REEL | ⑤ REEL Dark Spread | RIIZE ‘KILL SHOT’ | RIIZE |
-| 10 | 2026-08-06 | REEL | ⑤ REEL Dark Spread (프레임 우) | ME:I ‘花咲く道 (Flower Road)’ | ME:I |
-| 11 | 2026-07-25 | REEL | ⑤ REEL Dark Spread | AHOF ‘RUN TO YOU’ | AHOF |
-| 12 | 2026-07-17 | REEL | ⑤ REEL Dark Spread (프레임 우) | AHOF ‘피노키오는 거짓말을 싫어해’ | AHOF |
-| 13 | 2026-06-11 | REEL | ⑤ REEL Dark Spread | Kep1er ‘KILLA’ | Kep1er |
-| 14 | 2026-06-02 | SLIDE | ② Editorial Serif (+ Discography 인덱스) | DKZ × MOTF | DKZ |
-| 15 | 2026-04-30 | SLIDE | ① Swiss Collage | TWS ‘HOT BLUE SHOES’ | TWS |
-| 16 | 2026-03-25 | SLIDE | ③ Full-Bleed (사진 우) | ‘팀 종현’이 돌아왔습니다 | 김종현 (Kim Jonghyeon) |
-| 17 | 2026-02-27 | SLIDE | ④ Typography Poster | PIXY — 다크 판타지의 기록 | PIXY |
-| 18 | 2026-02-06 | SLIDE | ② Editorial Serif (좌측 2단 Performance History) | Stray Kids PERFORMANCE HISTORY | Stray Kids |
-| 19 | 2026-01-28 | SLIDE | ① Swiss Collage | 2026년이 가장 기대되는 그룹, AHOF | AHOF |
-| 20 | 2026-01-23 | SLIDE | ③ Full-Bleed (사진 좌) | Stray Kids ‘신선놀음(DIVINE)’ | Stray Kids |
-| 21 | 2026-01-14 | SLIDE | ④ Typography Poster | RIIZE ‘잉걸 (Ember to Solar)’ | RIIZE |
-| 22 | 2026-01-13 | SLIDE | ② Editorial Serif | RIIZE 연말 시상식 퍼포먼스 | RIIZE |
-| 23 | 2026-01-09 | SLIDE | ① Swiss Collage | 강승윤 ‘ME(美)’ | 강승윤 |
-| 24 | 2025-12-28 | SLIDE | ② Editorial Serif (+ Stage 인덱스) | 2025, 화제가 된 시상식 퍼포먼스 | Stray Kids · RIIZE · BOYNEXTDOOR · AHOF |
+| 01 | 2026-09-04 | SLIDE | 사진 왼쪽 | 안무가 없어도, 퍼포먼스는 존재합니다 (COVER STORY) | DEAN · Jiselle · 문수진 · SURAN · TABBER · MISO · CAELAN MORIARTY · INTERSCTION |
+| 02 | 2026-08-21 | SLIDE | 사진 오른쪽 | WayV ‘Vision Wings’ 안무 리뷰 | WayV |
+| 03 | 2026-08-13 | REEL | 사진 왼쪽 (다크) | Stray Kids ‘SLASH’ 안무 시안 | Stray Kids |
+| 04 | 2026-11-24 | SLIDE | 사진 오른쪽 | KickFlip ‘Kick Off The Wall’ | KickFlip |
+| 05 | 2026-11-19 | SLIDE | 사진 왼쪽 | ALL(H)OURS ‘DANG DANG’ | ALL(H)OURS |
+| 06 | 2026-10-30 | SLIDE | 사진 오른쪽 | Stray Kids ‘THIS & THAT’ | Stray Kids |
+| 07 | 2026-10-15 | REEL | 사진 오른쪽 (다크) | STEEZY — Dancer Breakdown 인터뷰 | STEEZY Studio |
+| 08 | 2026-10-01 | SLIDE | 사진 왼쪽 | ONE PACT ‘U so Hot’ | ONE PACT |
+| 09 | 2026-08-11 | REEL | 사진 오른쪽 (다크) | RIIZE ‘KILL SHOT’ 안무 레슨 | RIIZE |
+| 10 | 2026-08-06 | REEL | 사진 왼쪽 (다크) | ME:I ‘花咲く道 (Flower Road)’ | ME:I |
+| 11 | 2026-07-25 | REEL | 사진 오른쪽 (다크) | AHOF ‘RUN TO YOU’ 안무 시안 | AHOF |
+| 12 | 2026-07-17 | REEL | 사진 왼쪽 (다크) | AHOF ‘피노키오는 거짓말을 싫어해’ | AHOF |
+| 13 | 2026-06-11 | REEL | 사진 오른쪽 (다크) | Kep1er ‘KILLA (Face the other me)’ | Kep1er |
+| 14 | 2026-06-02 | SLIDE | 사진 왼쪽 | DKZ × MOTF PERFORMANCE ARCHIVE | DKZ |
+| 15 | 2026-04-30 | SLIDE | 사진 오른쪽 | TWS ‘HOT BLUE SHOES’ | TWS |
+| 16 | 2026-03-25 | SLIDE | 사진 왼쪽 | ‘팀 종현’이 돌아왔습니다 | 김종현 (Kim Jonghyeon) |
+| 17 | 2026-02-27 | SLIDE | 사진 오른쪽 | PIXY 다크 판타지의 기록 | PIXY |
+| 18 | 2026-02-06 | SLIDE | 사진 왼쪽 | Stray Kids PERFORMANCE HISTORY | Stray Kids |
+| 19 | 2026-01-28 | SLIDE | 사진 오른쪽 | 2026년이 가장 기대되는 그룹, AHOF | AHOF |
+| 20 | 2026-01-23 | SLIDE | 사진 왼쪽 | Stray Kids ‘신선놀음(DIVINE)’ 안무 메이킹 | Stray Kids |
+| 21 | 2026-01-14 | SLIDE | 사진 오른쪽 | RIIZE ‘잉걸 (Ember to Solar)’ | RIIZE |
+| 22 | 2026-01-13 | SLIDE | 사진 왼쪽 | RIIZE 연말 시상식 퍼포먼스 | RIIZE |
+| 23 | 2026-01-09 | SLIDE | 사진 오른쪽 | 강승윤 ‘ME(美)’ | 강승윤 |
+| 24 | 2025-12-28 | SLIDE | 사진 왼쪽 | 2025, 화제가 된 시상식 퍼포먼스 | Stray Kids · RIIZE · BOYNEXTDOOR · AHOF |
 
 각 게시물의 정확한 원문 URL 은 `data/posts.json` 의 `url` 필드에 있습니다.
 
@@ -63,48 +95,12 @@
 
 ## 2. 매거진 구성 (총 53쪽 / 26 스프레드)
 
-| 쪽 | 내용 |
-|---|---|
-| 01 | **3D 표지 (닫힘)** — MOTF 로고 + `MAGAZINE / ISSUE 01 · ARCHIVE / DEC 2025 — NOV 2026` 밴드, NO.01 화보, 커버 스토리 헤드라인, 세로 커버 라인(Vision Wings · SLASH · DANG DANG · KILLA · HOT BLUE SHOES), 바코드, `CLICK TO OPEN`, 책등 홈(groove) |
-| 02–03 | **속표지 + `Table of CONTENTS`** — 좌: 에디토리얼(로고·프로필 문구·발간 소개·IN THIS ISSUE·매스트헤드·큰 `01`), 우: serif `Table of CONTENTS` + 큰 연회색 번호(01–24) + 2단 클릭 목차(24편 전부, 쪽번호 표시) |
-| 04–51 | **본문 24편** — 게시물당 1스프레드(2쪽). 5종 템플릿 순환, 각 스프레드 `VIEW ON INSTAGRAM ↗` 1개(실제 @motfmag 원문 링크) |
-| 52–53 | **판권 + 뒷표지** — COLOPHON(발행·수록·공개 범위·이미지·텍스트·계정·링크) + 다크 뒷표지(화이트 로고·아바타·@motfmag·링크 2개·`표지로 닫기`) |
-
-### 본문 템플릿 5종
-1. **① Swiss Collage (레퍼런스 1)** — 좌측 세로 키커·헤드라인·데크·메타 컬럼 + **책등을 가로지르는 큰 메인 사진** + 우측 상·하 **디테일 크롭 2컷** + 하단 좌 2단 프로즈·우 크레딧/태그/큰 번호/버튼. (NO.02·05·15·19·23)
-2. **② Editorial Serif Feature (레퍼런스 2)** — 상단 큰 사진 + 굵은 세리프 제목 + 데크 + **드롭캡 2단 본문** + 반대쪽 **세로 풀블리드 컷** + 큰 연회색 번호·인덱스(`Movement Direction`·`Discography`·`Performance History`·`Stage`)·메타 컬럼. (NO.01·14·18·22·24)
-3. **③ Full-Bleed Spread** — 한쪽 페이지 꽉 찬 사진(캡션 오버레이) + 반대쪽 넉넉한 화이트 여백의 단일 컬럼 본문·크레딧·인라인 메타·태그·버튼. 사진 좌/우 교차. (NO.04·06·16·20)
-4. **④ Magazine Typography Poster** — 세리프×산세리프 대비 타이틀(작은 대문자 산세리프 라인 + 큰 세리프 타이틀) + 큰 연회색 번호 + 흰 매트 프린트 프레임 + 우측 큰 세리프 풀쿼트 + 2단 드롭캡 본문. (NO.08·17·21)
-5. **⑤ REEL Dark Spread** — 다크 차콜 스프레드, 360×640 공개 커버를 **286×508 세로 클립 프레임**(재확대 없이 선명) + PLAY 링·뷰파인더 코너 + 고스트 넘버 + 크림 타이포·오디오 메타·태그·버튼. 프레임 좌/우 교차. (REEL 7편)
-
-### 3D 잡지 형태 구현
-- **곡률 실루엣**: 1160×760 스프레드의 위·아래 가장자리를 41점 곡선 함수로 계산 —
-  바깥 모서리가 살짝 내려오고(최대 8.5px) 책등(가운데) 쪽이 7px 파여 들어가는 실루엣을 `clip-path: polygon()`(CSS 변수 `--sp-clip`)으로 적용.
-  텍스트는 왜곡하지 않아 가독성을 해치지 않습니다.
-- **종이 두께(페이지 스택)**: 좌·우 바깥에 15장 겹친 시트(`.stack-l/.stack-r`), 아래쪽에도 15장(`.stack-b`)을 JS 로 생성 —
-  바깥으로 갈수록 1.28px씩 밀리고 위·아래로 살짝 줄어들어 부챗살처럼 보임. 닫힌 표지에서는 오른쪽·아래 스택만 보이고 왼쪽 스택은 숨김.
-- **책등 접힘**: 중앙 34px 크리스프 크리즈 + 50% 지점까지 번지는 멀티스톱 그라데이션(양면 130px 폭 음영), 디바이더 옆 얇은 하이라이트(스크린 블렌드).
-- **면 곡률 음영**: 바깥 가장자리 폴오프 + 외곽 하이라이트 + 책등 쪽 6% 구간의 완만한 어두움, 위·아래 가장자리 2.4% 안쪽 섀도.
-- **곡선 스트로크**: `clip-path`와 같은 곡선을 SVG 패스로 덧그어 종이 단면의 어두운 엣지 + 1.4px 흰 하이라이트.
-- **접촉·확산 그림자**: 넓은 앰비언트(blur 52px) + 좌·우 분리된 컨택트(blur 15px, 책등 가운데가 살짝 뜬 느낌) + 타이트(blur 5px).
-  닫힘/열림 상태에 따라 위치·폭이 전환됩니다.
-- **닫힌 3D 표지**: `perspective(1900px) rotateY(-11deg) rotateX(3.4deg)` 원근 + 책등 홈(groove) + 시트 스택 + 커버 셰런. 호버 시 살짝 들립니다.
-  화보는 `scale(1.4)` 상단 고정 크롭으로 이미지에 인쇄된 하단 타이포를 잘라내 표지 문구와 겹치지 않게 함.
-- **오픈 애니메이션**: 클릭 → 책이 `translateX(-290px→0)`로 펼침과 동시에 `leaf`(앞면=표지, 뒷면=스프레드 1 왼쪽 반)가 책등을 축으로 `rotateY(0→-180°)` 0.96초 회전.
-  그동안 왼쪽 절반은 `clip-path: inset(0 0 0 50%)`로 비워 두고 왼쪽 컨택트 그림자를 페이드아웃.
-- **페이지 넘김**: 앞으로 넘기면 배경은 **왼쪽 반=현재 스프레드 / 오른쪽 반=다음 스프레드**의 하이브리드(진짜 책의 3D 교차), leaf 앞면=현재 오른쪽 반 · 뒷면=다음 왼쪽 반이 회전.
-  뒤로 넘길 때는 역방향. `backface-visibility: hidden` + 회전 중 그림자 애니메이션.
-- **닫기**: `표지로 닫기`/`Esc` → 리프가 반대 방향으로 덮이며 책이 `translateX(0→-290px)`로 돌아가 3D 표지로 복귀.
-- **조작**: 표지 클릭, 페이지 좌/우 클릭, `←` `→` / `Space` / `PageUp` `PageDown`, 하단 버튼, 좌우 엣지 내비 버튼, 목차 항목 클릭 점프.
-- **모바일**: 표지는 3D 기울어진 카드(시트 스택 섀도), 탭→목차, 스와이프/버튼으로 27개 페이지(표지·목차·게시물 24·판권) 이동.
-
-### 가독성 개선 (v1 → v2)
-- 본문 **12.2–13px / line-height 1.70–1.78**, `word-break: keep-all` 로 한국어 어절 단위 줄바꿈(가운데 1160px 디자인 기준 → 1440px 화면에서 약 11.6–12.4px).
-- 본문 색 `#1a1917`(진한 차콜) · 보조 메타만 `#8a6a3b`(골드)·`#8c8477`(그레이). 해시태그는 칩으로 분리해 각 스프레드 하단 라인에 배치.
-- **드롭캡**(세리프 3em) 2단/단 본문 흐름, 제목은 길이에 따라 자동 폰트 크기(`fitFs`)로 넘침 방지.
-- 메타(ARTIST · CREDIT · DATE · AUDIO) 표를 컴팩트 라벨-값 행으로 정리, 크레딧은 원문 이모지 라벨 그대로 작은 블록으로.
-- 목차: 제목 2줄 클램프 + 아티스트·날짜·유형 메타 + 쪽번호의 3요소 그리드, 2단 12행.
-- 모바일: 제목 29px 세리프, 데크 16px, 본문 14.6px/1.76, 메타 12.4px, 버튼 44px 이상 터치 영역.
+| 쪽 | 스프레드 | 내용 |
+|---|---|---|
+| 01 | 표지(닫힘) | 3D 표지 — MOTF 로고, `ISSUE 01 · ARCHIVE / DEC 2025 — NOV 2026`, NO.01 커버 화보(원본 비율 그대로), `COVER STORY — NO.01`, `CLICK TO OPEN →` |
+| 02–03 | 1 | **속표지 + Table of CONTENTS** — 좌: 에디토리얼(로고·프로필 문구·발간 소개·IN THIS ISSUE·매스트헤드), 우: 단일 컬럼 목차 24편(번호·제목·SLIDE/REEL·쪽번호) |
+| 04–51 | 2–25 | **게시물 24편** — 게시물당 1스프레드(사진 페이지 + 텍스트 페이지), 스프레드당 `인스타그램 원문 보기 ↗` 1개 |
+| 52–53 | 26 | **판권(COLOPHON) + 뒷표지** — 발행·수록·공개 범위·이미지·텍스트·계정·링크 / 화이트 로고·아바타·@motfmag·링크 2개·`표지로 닫기` |
 
 ---
 
@@ -113,24 +109,21 @@
 ```
 motf-magazine/
 ├── index.html                 # 진입점
-├── styles.css                 # 책상·3D 책·스택·표지·오버레이·7개 레이아웃·모바일
-├── app.js                     # 곡률 함수·페이지 모델(26 스프레드)·템플릿 렌더러·3D 플립·모바일·키보드
+├── styles.css                 # 책상·3D 책·독립 페이지·표지·페이지 템플릿·모바일
+├── app.js                     # 페이지 모델(26 스프레드)·캡션 파싱·템플릿·3D 플립·모바일·키보드
 ├── README.md
 ├── data/
-│   ├── posts.json             # 24편 데이터 (v1과 동일, 변경 없음)
+│   ├── posts.json             # 24편 데이터 (원본 그대로, 변경 없음)
 │   └── data.js                # 같은 데이터를 window.MOTF_DATA 로 (file:// 대응)
 └── assets/
     ├── fonts/fonts.css        # MOTF Serif / Sans / Mono = Noto CJK KR 서브셋 woff2 (data URI 내장)
     ├── motf-logo.png / -ink.png / -white.png
-    ├── details/               # 02_a·02_b·05_a·05_b·15_a·15_b·19_a·19_b·23_a·23_b·24_main.jpg (원본 크롭)
     └── posts/01.jpg … 24.jpg, avatar.jpg   # 실제 @motfmag 게시물 대표 이미지(원본 보존)
 ```
 
-> 개발/검증 스크립트와 원본 수집 메타는 저장소의 `source/` 폴더에 있습니다(배포 ZIP 미포함).
-> - `source/build_data.py` — `source/meta/NN.json` → `data/posts.json` · `data/data.js`
-> - `source/make_details.py` — 원본에서 디테일 크롭(`assets/details/*.jpg`) 생성
+> 개발/검증 스크립트와 원본 수집 메타는 작업 폴더의 `source/` 에 있고, v2에서 쓰던 파생 크롭(`assets/details/`)은 작업 폴더에만 남아 있으며 — 둘 다 **배포 ZIP에 포함되지 않습니다**.
 > - `source/make_fonts.py` — 사이트에 쓰인 글자만 서브셋한 woff2 + `fonts.css` 생성
-> - `source/shoot.py` — 헤드리스 Chromium 전수 검증 + 스크린샷 5장 + `motf-magazine-v2-validation.json`
+> - `source/shoot.py` — 헤드리스 Chromium 전수 검증(접힘선 침범 감사 포함) + 스크린샷 6장 + `motf-magazine-v3-validation.json`
 
 ---
 
@@ -143,35 +136,42 @@ python3 -m http.server 8000
 # → http://localhost:8000
 ```
 
-## 5. GitHub Pages 배포 — 기존 `MOTF-MAG` 저장소에 덮어쓰기
+## 5. GitHub Pages 배포 — `sun-dev-120/motfmag` 덮어쓰기
 
-`motf-magazine-v2.zip` 압축을 저장소 루트에 그대로 덮어쓰면 됩니다(상대 경로만 사용 → `https://<계정>.github.io/MOTF-MAG/` 하위 경로 그대로 동작).
+`motf-magazine-v3.zip` 압축을 저장소 루트에 그대로 덮어쓰면 됩니다(상대 경로만 사용 → `https://sun-dev-120.github.io/motfmag/` 그대로 동작).
 
 ```bash
-# 저장소 클론 폴더에서
-unzip -o motf-magazine-v2.zip -d .
+git clone https://github.com/sun-dev-120/motfmag.git
+cd motfmag
+unzip -o /경로/motf-magazine-v3.zip -d .
 git add -A
-git commit -m "MOTF MAGAZINE v2 — 3D book & editorial layouts"
+git commit -m "MOTF MAGAZINE v3 — 가독성·레이아웃 전면 수정 (독립 페이지, 사진 크롭 제거)"
 git push
 ```
 
-새로 올릴 때는 저장소 **Settings → Pages** → *Deploy from a branch* → `main` / `(root)`.
+- 저장소 **Settings → Pages** → *Deploy from a branch* → `main` / `(root)`.
+- ZIP에는 `index.html`이 루트에 바로 들어 있고, v2에서 쓰던 `assets/details/` 크롭은 포함되지 않습니다(남아 있어도 무해).
 
 ---
 
-## 6. 검증 결과 (2026-12-30, 헤드리스 Chromium)
+## 6. 검증 결과 (2026-12-31, 헤드리스 Chromium)
 
-- 데스크톱 1440×900: **26개 스프레드 전수 감사** — 텍스트 넘침/클립 0, 블록 겹침 0, 깨진 이미지 0, 콘솔 error/warning 0.
-- `VIEW ON INSTAGRAM ↗` 링크: 게시물 스프레드당 정확히 1개, 총 **24개 · 중복 0** — 모두 `data/posts.json` 의 실제 게시물 URL 과 일치.
-- 동작: 표지 실제 클릭 열기 → 목차 항목 클릭 점프(→ 스프레드 18) → 다음/이전 버튼 → 페이지 좌/우 클릭 → `←`/`→` 키 → 뒷표지 `표지로 닫기` → 다시 열기 모두 통과.
-- 모바일 390×844 (@2x): 27페이지 전수 — 가로 스크롤 0(`scrollWidth 390`), 넘침 0, 깨진 이미지 0, 링크 24개.
+- 데스크톱 1440×900: **26개 스프레드 전수 감사**
+  - **접힘선(gutter) 침범 0건** — 모든 요소가 자기 페이지(580×760) 안에만 존재, 안쪽 여백 최소 **52px**(기준 44px 이상). 페이지 경계 오버플로 0, 블록 겹침 0, 텍스트 가로 클립 0.
+  - 콘솔 error/warning **0건**, 깨진 이미지 0, `assets/details/` 요청 0.
+  - 게시물 스프레드 24편 각각 **대표 사진 정확히 1장**(데이터의 `image` 와 일치), 렌더 비율 대비 원본 비율 오차 0% (크롭·왜곡 없음).
+  - `인스타그램 원문 보기 ↗` 링크: 스프레드당 정확히 1개, 총 **24개 · 중복 0** — 모두 `data/posts.json` 의 실제 게시물 URL 과 일치.
+  - 본문 화면 실측 글씨 크기 **최소 14.84px(가장 빽빽한 NO.17) ~ 17.1px**, 행간 **1.72~1.84**.
+  - 26개 스프레드 모두 **내부 스크롤 없이** 본문 전체가 들어감(자동 밀도 조절).
+  - 동작: 표지 클릭 열기 → 목차 점프 → 다음/이전 버튼 → 좌우 엣지 화살표 → 페이지 좌/우 클릭 → 본문 클릭 시 넘김 없음 → `←`/`→` 키 → 뒷표지 `표지로 닫기` → 다시 열기 → 상단 `목차` 모두 통과.
+- 모바일 390×844 (@2x): 27페이지 전수 — 가로 스크롤 0(`scrollWidth 390`), 넘침 0, 깨진 이미지 0, 이미지 비율 유지, 본문 **15.6px / 행간 1.78**, 링크 24개.
   표지 탭→목차, 목차 탭 점프, 버튼, 좌우 스와이프, `표지로 닫기` 통과.
-- `file://` 직접 열기: 폰트 3종 로드, 이미지 정상, 표지 열기 정상, 에러 0.
+- `file://` 직접 열기: 폰트 3종 로드, 표지 열기 정상, 6개 스프레드 감사 issues 0, 에러 0.
 - 금지 문구(`2027.01.01`, `OF THE FUTURE`, `M[ ]`) 미검출.
 
 검증 스크린샷(`/workspace/downloads/`):
-`motf-mag-v2-cover.png` (1440×900) · `motf-mag-v2-toc.png` · `motf-mag-v2-spread-a.png` · `motf-mag-v2-spread-b.png` · `motf-mag-v2-mobile.png` (390×844 @2x = 780×1688)
-검증 JSON: `/workspace/downloads/motf-magazine-v2-validation.json`
+`motf-mag-v3-cover.png` · `motf-mag-v3-toc.png` · `motf-mag-v3-spread-01.png` · `motf-mag-v3-spread-05.png` · `motf-mag-v3-spread-reel.png` (모두 1440×900) · `motf-mag-v3-mobile.png` (390×844 @2x = 780×1688)
+검증 JSON: `/workspace/downloads/motf-magazine-v3-validation.json`
 
 ---
 
