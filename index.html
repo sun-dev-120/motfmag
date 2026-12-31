@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MOTF MAGAZINE — ISSUE 01 · ARCHIVE (@motfmag)</title>
+<meta name="description" content="안무팀 MOTF의 공식 인스타그램 @motfmag 공개 게시물 24편을 하얀 책상 위의 3D 종이 매거진으로 담은 인터랙티브 온라인 잡지 — MOTF MAGAZINE ISSUE 01 · ARCHIVE">
+<meta name="theme-color" content="#efece5">
+<meta property="og:title" content="MOTF MAGAZINE — ISSUE 01 · ARCHIVE">
+<meta property="og:description" content="@motfmag 공개 게시물 24편을 담은 인터랙티브 온라인 매거진. 3D 표지를 클릭하면 종이 책처럼 펼쳐집니다.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%23141311'/%3E%3Ctext x='32' y='42' font-family='Georgia,serif' font-size='28' font-weight='700' font-style='italic' text-anchor='middle' fill='%23f3e7d3'%3EM%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body class="state-cover">
+  <!-- 하얀 스튜디오 책상 (v1 배경 그대로 유지) -->
+  <div class="desk" aria-hidden="true">
+    <div class="desk-light"></div>
+    <div class="desk-grain"></div>
+    <div class="desk-vignette"></div>
+  </div>
+
+  <!-- 상단 미니멀 브랜드 -->
+  <header class="corner corner-tl">
+    <img class="corner-logo" src="assets/motf-logo-ink.png" alt="MOTF" draggable="false">
+    <span class="corner-txt">MAGAZINE</span>
+  </header>
+  <div class="corner corner-tr" aria-hidden="true">
+    <span>ISSUE 01 · ARCHIVE</span><i></i><span>@motfmag</span>
+  </div>
+
+  <!-- 데스크톱: 3D 펼침 책 / 모바일: 한 장씩 -->
+  <main id="stage" class="stage">
+    <div class="book-scale closed" id="bookScale">
+      <!-- 책상 위 접촉·확산 그림자 -->
+      <div class="floor-shadow" aria-hidden="true">
+        <i class="fs-ambient"></i>
+        <i class="fs-contact fs-contact-l"></i>
+        <i class="fs-contact fs-contact-r"></i>
+        <i class="fs-tight"></i>
+      </div>
+      <div class="book closed" id="book">
+        <!-- 펼침 스프레드 -->
+        <div class="spread-layer" id="spreadLayer"></div>
+        <!-- 닫힌 3D 표지 -->
+        <div class="cover-layer" id="coverLayer"><div class="cover-tilt" id="coverTilt"></div></div>
+        <!-- 종이 두께(page stack edges) -->
+        <div class="stack stack-l" id="stackL" aria-hidden="true"></div>
+        <div class="stack stack-r" id="stackR" aria-hidden="true"></div>
+        <div class="stack stack-b" id="stackB" aria-hidden="true"></div>
+        <!-- 3D 페이지 넘김 leaf -->
+        <div class="leaf" id="leaf" aria-hidden="true">
+          <div class="face front" id="leafF"></div>
+          <div class="face back" id="leafB"></div>
+        </div>
+      </div>
+      <button class="edge-nav edge-l" id="edgeL" type="button" aria-label="이전 페이지"><span>‹</span></button>
+      <button class="edge-nav edge-r" id="edgeR" type="button" aria-label="다음 페이지"><span>›</span></button>
+    </div>
+    <div class="mwrap" id="mwrap" aria-live="polite"></div>
+  </main>
+
+  <!-- 하단 컨트롤 바 -->
+  <nav class="bar" id="bar" aria-label="매거진 컨트롤">
+    <button class="bar-btn" id="btnToc" type="button">목차</button>
+    <button class="bar-btn" id="btnPrev" type="button" aria-label="이전 페이지">← 이전</button>
+    <div class="bar-status" aria-live="polite"><b id="curPage">01</b><span id="totalPages">/ 53</span></div>
+    <button class="bar-btn" id="btnNext" type="button" aria-label="다음 페이지">다음 →</button>
+    <button class="bar-btn bar-close" id="btnClose" type="button">표지로 닫기</button>
+  </nav>
+
+  <div class="hint" id="hint" aria-hidden="true">CLICK TO OPEN</div>
+
+  <noscript><div class="noscript">MOTF MAGAZINE을 보려면 JavaScript를 켜 주세요.</div></noscript>
+  <script src="data/data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
